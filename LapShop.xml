@@ -1,0 +1,153 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LapShop</name>
+    </assembly>
+    <members>
+        <member name="M:LapShop.Api.ItemsController.Get">
+            <summary>
+            Get All Items From Data Base
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LapShop.Api.ItemsController.GetItemById(System.Int32)">
+            <summary>
+            Get Item By ItemId
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:LapShop.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.AddViewItemsCategories">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddViewItemsCategories.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddViewItemsCategories.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddViewItemsCategories.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.AddSettingsTable">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddSettingsTable.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddSettingsTable.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddSettingsTable.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.AddIdentity">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddIdentity.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddIdentity.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddIdentity.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.AddFields">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddFields.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddFields.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddFields.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.AddFormsAndPermissionsTables">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddFormsAndPermissionsTables.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddFormsAndPermissionsTables.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddFormsAndPermissionsTables.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.AddRolePermissionToApplicationRole">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddRolePermissionToApplicationRole.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddRolePermissionToApplicationRole.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddRolePermissionToApplicationRole.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.AddAuditFields">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddAuditFields.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddAuditFields.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.AddAuditFields.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.UpdateAuditFields">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.UpdateAuditFields.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.UpdateAuditFields.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.UpdateAuditFields.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.TbSettings">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.TbSettings.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.TbSettings.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.TbSettings.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:LapShop.Migrations.UpdateTbSettings">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.UpdateTbSettings.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.UpdateTbSettings.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LapShop.Migrations.UpdateTbSettings.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

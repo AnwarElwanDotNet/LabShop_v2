@@ -1,0 +1,120 @@
+@using LapShop.Entities
+@model List<VwItemsCategories>
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Items All</h4>
+        @if(User.IsInRole("Admin"))
+        {
+        <a asp-area="Admin" asp-controller="Items" asp-action="Edit" class="btn btn-primary mb-3">New Items</a>
+
+        }
+        <div class="col-6">
+          <div class="form-group">
+    <select asp-items="ViewBag.listCategories" class="form-control bg-dark"
+    onchange="Search(this)">
+    <option value="">Search By Categpries</option>
+    </select>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-12">
+                <div id="order-listing_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6">
+
+
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <table id="order-listing" class="table dataTable no-footer"
+                                    aria-describedby="order-listing_info">
+                                    <thead>
+                                        <tr>
+                                             <th class="sorting sorting_asc" tabindex="0" aria-controls="order-listing"
+                                                rowspan="1" colspan="1" aria-sort="ascending"
+                                                aria-label="Order #: activate to sort column descending"
+                                                style="width: 114.953px;">ID</th>
+                                            <th class="sorting sorting_asc" tabindex="0" aria-controls="order-listing"
+                                                rowspan="1" colspan="1" aria-sort="ascending"
+                                                aria-label="Order #: activate to sort column descending"
+                                                style="width: 114.953px;">Image</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Purchased On: activate to sort column ascending"
+                                                style="width: 179.234px;">Item Name</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Customer: activate to sort column ascending"
+                                                style="width: 134.594px;">Category Name</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Ship to: activate to sort column ascending"
+                                                style="width: 105.922px;">Processor</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Base Price: activate to sort column ascending"
+                                                style="width: 141.453px;">Price</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1"
+                                                aria-label="Purchased Price: activate to sort column ascending"
+                                                style="width: 201.984px;">Actions</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            int count = 1;
+                                        }
+
+                                        @foreach (var i in @Model)
+                                        {
+
+                                            <tr class="odd">
+                                                <td>@(count++)</td>
+                                                <td class="sorting_1">
+                                                    <img src="@Url.Content($"~/Uploads/Items/{i.ImageName}")"
+                                                        alt="image category">
+                                                </td>
+                                                <td>@i.ItemName</td>
+                                                <td>@i.CategoryName</td>
+                                                <td>@i.Processor</td>
+                                                <td>@i.SalesPrice</td>
+                                                <td>
+                                            
+                                                    <a class="btn btn-success"
+                                                    asp-area="Admin" asp-controller="Items" asp-action="Edit" asp-route-id="@i.ItemId">Edit</a>
+                                                    <a class="btn btn-danger"
+                                                     asp-area="Admin" asp-controller="Items" asp-action="Delete" asp-route-id="@i.ItemId">Delete</a>
+                                                </td>
+
+                                            </tr>
+                                        
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@section Scripts
+{
+        <script src="~/Admin/assets/vendors/js/vendor.bundle.base.js"></script>
+        <!-- Plugin js for this page -->
+        <script src="~/Admin/assets/vendors/datatables.net/jquery.dataTables.js"></script>
+        <script src="~/Admin/assets/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+        <!-- End plugin js for this page -->
+        <!-- Custom js for this page -->
+        <script src="~/Admin/assets/js/data-table.js"></script>
+        <!-- End custom js for this page -->
+        <script>
+        function Search(dropDown)
+        {
+           var id = $(dropDown).val();
+           window.location.href="/Admin/Items/Search?id=" + id;
+
+        }
+        </script>
+        }

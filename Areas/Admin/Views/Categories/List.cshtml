@@ -1,0 +1,92 @@
+@using LapShop.Entities
+@model List<TbCategory>
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Categories All</h4>
+        <a asp-area="Admin" asp-controller="Categories" asp-action="Edit" class="btn btn-primary mb-3">New Category</a>
+        <div class="row">
+
+            <div class="col-12">
+                <div id="order-listing_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6">
+
+
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <table id="order-listing" class="table dataTable no-footer"
+                                    aria-describedby="order-listing_info">
+                                    <thead>
+                                        <tr>
+                                            <th class="sorting sorting_asc" tabindex="0" aria-controls="order-listing"
+                                                rowspan="1" colspan="1" aria-sort="ascending"
+                                                aria-label="Order #: activate to sort column descending"
+                                                style="width: 114.953px;">Image</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Purchased On: activate to sort column ascending"
+                                                style="width: 179.234px;">Item Name</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Customer: activate to sort column ascending"
+                                                style="width: 134.594px;">Category Name</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Ship to: activate to sort column ascending"
+                                                style="width: 105.922px;">Sales Price</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Base Price: activate to sort column ascending"
+                                                style="width: 141.453px;">Purchased Price</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1"
+                                                aria-label="Purchased Price: activate to sort column ascending"
+                                                style="width: 201.984px;">Actions</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+
+                                        @foreach (var C in @Model)
+                                        {
+
+                                            <tr class="odd">
+                                                <td class="sorting_1">
+                                                    <img src="@Url.Content($"~/Uploads/Categories/{C.ImageName}")"
+                                                        alt="image category">
+                                                </td>
+                                                <td>@C.TbItems.FirstOrDefault()?.ItemName</td>
+                                                <td>@C.CategoryName</td>
+                                                <td>@C.TbItems.FirstOrDefault()?.SalesPrice</td>
+                                                <td>@C.TbItems.FirstOrDefault()?.PurchasePrice</td>
+                                                <td>
+                                         
+                                                    <a class="btn btn-success" asp-area="Admin" asp-controller="Categories"
+                                                        asp-action="Edit" asp-route-id="@C.CategoryId">Edit</a>
+                                                    <a class="btn btn-danger" asp-area="Admin" asp-controller="Categories"
+                                                        asp-action="Delete" asp-route-id="@C.CategoryId">Delete</a>
+                                                </td>
+
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@section Scripts
+{
+        <script src="~/Admin/assets/vendors/js/vendor.bundle.base.js"></script>
+        <!-- Plugin js for this page -->
+        <script src="~/Admin/assets/vendors/datatables.net/jquery.dataTables.js"></script>
+        <script src="~/Admin/assets/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+        <!-- End plugin js for this page -->
+        <!-- Custom js for this page -->
+        <script src="~/Admin/assets/js/data-table.js"></script>
+        <!-- End custom js for this page -->
+}

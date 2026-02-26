@@ -1,0 +1,66 @@
+@model VmRolePermission
+@{
+    ViewData["Title"] = "Role Permissions";
+}
+
+<div class="container mt-4">
+
+    <h3 class="mb-4">Manage Role Permissions</h3>
+    <form method="post" asp-controller="RolesPermission" asp-action="Save"
+    asp-area="Admin">
+    <!-- ===== Role Select ===== -->
+    
+    <div class="mb-4">
+        <label class="form-label fw-bold">Select Role</label>
+        <select class="form-select" id="roleSelect" name="roleId">
+            <option value="">-- Select Role --</option>
+            @foreach (var role in @Model.Roles)
+            {
+                <option value="@role.Id">@role.Name</option>
+            }
+        </select>
+    </div>
+
+
+        <!-- ===== Permissions Table ===== -->
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width:20%">Page / Form</th>
+                        <th>View</th>
+                        <th>Create</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <!-- Products -->
+                    @foreach (var form in @Model.Forms)
+                    {
+
+                        <tr>
+                            <td class="text-start fw-bold">@form.FormName</td>
+                            @foreach (var action in @Model.Permission)
+                            {
+                                <td>
+                                    <input type="checkbox" value="true" name="permissions[@form.FormName][@action.ActionName]" />
+                                    <input type="hidden" value="false" name="permissions[@form.FormName][@action.ActionName]" />
+                                </td>
+                            }
+                        </tr>
+
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== Save Button ===== -->
+        <div class="text-end mt-4">
+            <button type="submit" class="btn btn-primary px-4">
+                Save Permissions
+            </button>
+        </div>
+    </form>
+</div>
